@@ -1,4 +1,5 @@
 import { create } from "axios"
+import type { IUfc, IStrapiResponse } from "../types"
 
 export const API_URL = import.meta.env.VITE_API_URL
 const API_TOKEN = import.meta.env.VITE_API_TOKEN
@@ -10,8 +11,15 @@ const apiInstance = create({
     },
 })
 
-const getEntity = () => {
-    return 1
+const getUfc = async () => {
+    const res = await apiInstance.get<IStrapiResponse<IUfc>>("/Ufc-avs", {
+        params: {
+            populate: "*"
+        }
+    })
+
+    console.log(res.data)
+    return res.data
 }
 
-export const api = { getEntity }
+export const api = { getUfc }
